@@ -32,7 +32,7 @@
       font-family: 'Outfit', system-ui, -apple-system, sans-serif;
     }
 
-    /* Hidden SVG Definitions Container */
+    /* Hidden SVG Gradient Definitions */
     .svg-defs {
       position: absolute;
       width: 0;
@@ -122,8 +122,8 @@
       position: fixed;
       top: 6%;
       left: 6%;
-      width: clamp(50px, 7.5vw, 88px);
-      height: clamp(50px, 7.5vw, 88px);
+      width: clamp(48px, 7.5vw, 88px);
+      height: clamp(48px, 7.5vw, 88px);
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fffef5, #f5e2a8 70%, #d4b86a);
       box-shadow: 0 0 35px rgba(255, 232, 163, 0.48), 0 0 90px rgba(255, 232, 163, 0.2);
@@ -131,16 +131,17 @@
       pointer-events: none;
     }
 
-    /* Flying Santa & Reindeer Sleigh */
+    /* Flying Santa & Reindeer Sleigh (Full-Width Smooth Flight on All Screen Sizes) */
     .santa-track {
       position: fixed;
-      top: 7%;
-      left: -460px;
-      width: clamp(270px, 34vw, 440px);
+      top: 6%;
+      left: 0;
+      width: clamp(240px, 34vw, 440px);
       z-index: 4;
       pointer-events: none;
-      animation: santaFly 19s linear infinite;
+      animation: santaFly 18s linear infinite;
       filter: drop-shadow(0 0 14px rgba(255, 215, 110, 0.52));
+      will-change: transform;
     }
 
     .santa-bob {
@@ -149,9 +150,9 @@
 
     .santa-trail {
       position: absolute;
-      left: -130px;
+      left: -120px;
       top: 52%;
-      width: 155px;
+      width: 140px;
       height: 5px;
       background: linear-gradient(90deg, transparent, rgba(255, 224, 130, 0.75), rgba(255, 255, 255, 0.95));
       border-radius: 999px;
@@ -160,16 +161,16 @@
     }
 
     @keyframes santaFly {
-      0% { transform: translateX(-12vw) translateY(3vh) scale(0.92); }
-      25% { transform: translateX(35vw) translateY(-2vh) scale(1); }
-      50% { transform: translateX(72vw) translateY(2vh) scale(1.04); }
-      75% { transform: translateX(110vw) translateY(-1vh) scale(0.98); }
-      100% { transform: translateX(150vw) translateY(2vh) scale(0.92); }
+      0%   { transform: translate3d(-135%, 2.5vh, 0) scale(0.92); }
+      25%  { transform: translate3d(25vw, -1.5vh, 0) scale(1); }
+      50%  { transform: translate3d(58vw, 2vh, 0) scale(1.03); }
+      75%  { transform: translate3d(88vw, -1vh, 0) scale(0.98); }
+      100% { transform: translate3d(calc(100vw + 160px), 2vh, 0) scale(0.92); }
     }
 
     @keyframes santaBob {
       0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
-      50% { transform: translateY(-12px) rotate(1.4deg); }
+      50% { transform: translateY(-11px) rotate(1.4deg); }
     }
 
     @keyframes trailSpark {
@@ -187,18 +188,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 1.5rem 0.75rem 0;
+      padding-top: 1.25rem;
     }
 
-    /* Clean Professional Wish Card */
+    /* Clean, Professional Wish Card */
     .wish-wrapper {
       position: relative;
       z-index: 12;
-      width: min(640px, 94%);
-      margin: clamp(3rem, 9vh, 5rem) auto 1rem;
-      padding: clamp(1.4rem, 3.2vw, 2.2rem) clamp(1.2rem, 3.2vw, 2.2rem);
+      width: min(640px, 92%);
+      margin: clamp(3.4rem, 9.5vh, 5.2rem) auto 1rem;
+      padding: clamp(1.35rem, 3vw, 2.2rem) clamp(1.15rem, 3vw, 2.2rem);
       text-align: center;
-      background: rgba(9, 27, 38, 0.64);
+      background: rgba(9, 27, 38, 0.66);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(245, 208, 118, 0.44);
@@ -218,8 +219,8 @@
     .garland-lights {
       display: flex;
       justify-content: center;
-      gap: clamp(10px, 2.4vw, 20px);
-      margin-bottom: 0.9rem;
+      gap: clamp(9px, 2.2vw, 20px);
+      margin-bottom: 0.85rem;
     }
 
     .bulb {
@@ -263,17 +264,17 @@
 
     .wish-title {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.8rem, 7.2vw, 4.5rem);
+      font-size: clamp(2.7rem, 7.2vw, 4.5rem);
       font-weight: 400;
       color: var(--gold-soft);
       text-shadow: 0 0 24px rgba(245, 208, 118, 0.45);
       line-height: 1.1;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
     }
 
     .wish-tagline {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-size: clamp(1.12rem, 2.5vw, 1.45rem);
       font-weight: 600;
       letter-spacing: 0.04em;
       color: #fffaf0;
@@ -283,13 +284,13 @@
     .wish-divider {
       width: 96px;
       height: 1px;
-      margin: 0.75rem auto 0.65rem;
+      margin: 0.7rem auto 0.6rem;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     .wish-from {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(0.78rem, 1.6vw, 0.9rem);
+      font-size: clamp(0.76rem, 1.6vw, 0.88rem);
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: rgba(255, 248, 231, 0.82);
@@ -302,7 +303,7 @@
       letter-spacing: 0.06em;
       color: var(--gold-soft);
       text-shadow: 0 0 14px rgba(245, 208, 118, 0.35);
-      margin-top: 0.15rem;
+      margin-top: 0.12rem;
     }
 
     /* Interactive Buttons (No Crib Door Button) */
@@ -312,19 +313,19 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.05rem;
+      gap: 0.7rem;
+      margin-top: 1rem;
     }
 
     .btn {
       cursor: pointer;
-      padding: 0.65rem 1.35rem;
+      padding: 0.62rem 1.3rem;
       border-radius: 999px;
       border: 1px solid rgba(245, 208, 118, 0.65);
       background: rgba(245, 208, 118, 0.16);
       color: #fffaf0;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
@@ -340,7 +341,7 @@
       transform: scale(0.95);
     }
 
-    /* Ground Stage with Snowy Hills, Pine Trees, Visitors & Interactive Crib */
+    /* ==================== GROUND STAGE (Firmly Grounded Snow Landscape) ==================== */
     .ground-stage {
       position: relative;
       width: 100%;
@@ -349,25 +350,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-top: 1.5rem;
-      padding-bottom: 1rem;
+      padding: 2rem 0 0.95rem;
       overflow: hidden;
     }
 
+    /* Snowy Hills Backdrop — Rises High Enough Behind Crib Base & All Visitors */
     .hills-bg {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 225px;
+      height: 275px;
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Background Pine Trees */
+    /* Background Pine Trees Resting Along the Snowy Ridge */
     .bg-pines {
       position: absolute;
-      bottom: 42px;
+      bottom: 92px;
       left: 0;
       width: 100%;
       display: flex;
@@ -385,15 +386,15 @@
 
     .pine-svg {
       display: block;
-      width: clamp(64px, 8.5vw, 118px);
+      width: clamp(62px, 8.2vw, 116px);
       height: auto;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.52));
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
       animation: treeSway 6s ease-in-out infinite;
       transform-origin: bottom center;
     }
 
     .pine-svg.small {
-      width: clamp(46px, 6vw, 84px);
+      width: clamp(44px, 5.8vw, 82px);
       animation-delay: -2s;
     }
 
@@ -411,7 +412,7 @@
       to { opacity: 1; }
     }
 
-    /* Nativity Arena: Left Visitors + Center Crib + Right Visitors */
+    /* Nativity Arena: Left Visitors + Center Crib + Right Visitors + Floating Angels */
     .nativity-arena {
       position: relative;
       z-index: 6;
@@ -419,8 +420,8 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: clamp(0.15rem, 0.8vw, 0.65rem);
-      padding: 2.2rem 0.5rem 0.5rem;
+      gap: clamp(0.15rem, 0.7vw, 0.55rem);
+      padding: 2.4rem 0.75rem 0.25rem;
     }
 
     /* Waiting Visitors Sides */
@@ -429,8 +430,8 @@
       flex: 1 1 0;
       display: flex;
       align-items: flex-end;
-      gap: clamp(2px, 0.55vw, 8px);
-      min-height: 150px;
+      gap: clamp(2px, 0.5vw, 8px);
+      min-height: 140px;
       z-index: 8;
     }
 
@@ -451,22 +452,47 @@
       transform: translate3d(var(--wait-x, 0px), var(--wait-y, 0px), 0);
       transition: transform var(--walk-dur, 2.8s) cubic-bezier(0.32, 0.08, 0.24, 1) var(--walk-delay, 0s);
       will-change: transform;
-      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 6px 8px rgba(10, 30, 42, 0.45));
     }
 
-    /* Floating Angels Positioned Above Ground Visitors */
+    /* Desktop Visitor Offsets (All Fully Visible Inside Viewport While Waiting) */
+    .v-ox       { --wait-x: -5.5vw; --wait-y: 0px; --stop-x: 4px;  --stop-y: 0px; --walk-dur: 3.3s; --walk-delay: 0.42s; --bow-deg: 2deg; }
+    .v-shepherd { --wait-x: -5.0vw; --wait-y: 0px; --stop-x: 4px;  --stop-y: 0px; --walk-dur: 2.9s; --walk-delay: 0.24s; --bow-deg: 3deg; }
+    .v-king1    { --wait-x: -4.5vw; --wait-y: 0px; --stop-x: 6px;  --stop-y: 0px; --walk-dur: 2.5s; --walk-delay: 0.08s; --bow-deg: 4deg; }
+    .v-sheep    { --wait-x: -3.8vw; --wait-y: 0px; --stop-x: 8px;  --stop-y: 0px; --walk-dur: 2.2s; --walk-delay: 0.02s; --bow-deg: 3deg; }
+
+    .v-donkey   { --wait-x: 3.8vw;  --wait-y: 0px; --stop-x: -8px; --stop-y: 0px; --walk-dur: 2.25s; --walk-delay: 0.04s; --bow-deg: -3deg; }
+    .v-king2    { --wait-x: 4.5vw;  --wait-y: 0px; --stop-x: -6px; --stop-y: 0px; --walk-dur: 2.6s;  --walk-delay: 0.12s; --bow-deg: -4deg; }
+    .v-praying  { --wait-x: 5.0vw;  --wait-y: 0px; --stop-x: -4px; --stop-y: 0px; --walk-dur: 3.0s;  --walk-delay: 0.26s; --bow-deg: -3deg; }
+    .v-camel    { --wait-x: 5.5vw;  --wait-y: 0px; --stop-x: -4px; --stop-y: 0px; --walk-dur: 3.35s; --walk-delay: 0.44s; --bow-deg: -2deg; }
+
+    /* Floating Angels (Direct Children of Arena for Clean Desktop & Mobile Alignment) */
     .visitor.angel {
       position: absolute;
-      bottom: clamp(104px, 11vw, 148px);
+      top: 0;
       z-index: 9;
     }
 
-    .visitor.angel-left {
-      right: clamp(8px, 2.5vw, 34px);
+    .angel-left {
+      left: clamp(20px, 12vw, 190px);
+      --wait-x: -4vw;
+      --wait-y: -14px;
+      --stop-x: 5vw;
+      --stop-y: 10px;
+      --walk-dur: 3.0s;
+      --walk-delay: 0.15s;
+      --glide-deg: 8deg;
     }
 
-    .visitor.angel-right {
-      left: clamp(8px, 2.5vw, 34px);
+    .angel-right {
+      right: clamp(20px, 12vw, 190px);
+      --wait-x: 4vw;
+      --wait-y: -14px;
+      --stop-x: -5vw;
+      --stop-y: 10px;
+      --walk-dur: 3.0s;
+      --walk-delay: 0.18s;
+      --glide-deg: -8deg;
     }
 
     /* When Crib Opens, Move Every Visitor Toward the Crib and Stop Near It */
@@ -485,7 +511,6 @@
       animation: angelFloat 3.2s ease-in-out infinite;
     }
 
-    /* Active Walking Bounce While Traveling to Crib */
     .visitor.is-walking .visitor-body {
       animation: walkStep 0.44s ease-in-out infinite;
     }
@@ -494,7 +519,6 @@
       animation: angelGlide 0.9s ease-in-out infinite;
     }
 
-    /* Arrived & Stopped Near the Crib Admiring Baby Jesus */
     .visitor.is-arrived .visitor-body {
       animation: admireBaby 3.6s ease-in-out infinite;
     }
@@ -530,22 +554,22 @@
 
     /* Responsive Figurine Sizes */
     .fig-human {
-      width: clamp(42px, 5.2vw, 72px);
+      width: clamp(42px, 5vw, 72px);
       height: auto;
     }
 
     .fig-animal {
-      width: clamp(54px, 6.8vw, 94px);
+      width: clamp(54px, 6.5vw, 94px);
       height: auto;
     }
 
     .fig-small-animal {
-      width: clamp(44px, 5.4vw, 76px);
+      width: clamp(44px, 5.2vw, 76px);
       height: auto;
     }
 
     .fig-angel {
-      width: clamp(50px, 6.2vw, 86px);
+      width: clamp(50px, 6vw, 84px);
       height: auto;
     }
 
@@ -557,6 +581,21 @@
       aspect-ratio: 500 / 310;
       flex-shrink: 0;
       perspective: 1200px;
+    }
+
+    /* Soft Snow Contact Shadow Anchoring Crib Firmly to Ground */
+    .crib-container::after {
+      content: '';
+      position: absolute;
+      bottom: 1%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(10, 32, 46, 0.45) 0%, rgba(10, 32, 46, 0.16) 55%, transparent 80%);
+      z-index: 0;
+      pointer-events: none;
     }
 
     .crib-glow {
@@ -590,7 +629,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.68));
+      filter: drop-shadow(0 10px 18px rgba(8, 22, 34, 0.45));
     }
 
     .halo-pulse {
@@ -732,15 +771,16 @@
     .stage-caption {
       position: relative;
       z-index: 12;
-      margin-top: 0.5rem;
-      padding: 0.35rem 0.95rem;
+      margin-top: 0.55rem;
+      padding: 0.4rem 1rem;
       border-radius: 999px;
-      background: rgba(8, 24, 34, 0.72);
-      border: 1px solid rgba(245, 208, 118, 0.32);
+      background: rgba(8, 24, 34, 0.84);
+      border: 1px solid rgba(245, 208, 118, 0.38);
       color: var(--gold-soft);
-      font-size: clamp(0.76rem, 1.5vw, 0.88rem);
+      font-size: clamp(0.75rem, 1.5vw, 0.88rem);
       text-align: center;
       max-width: 92vw;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     /* Falling Gifts & Sparkles from Top */
@@ -760,68 +800,159 @@
       100% { transform: translateY(112vh) rotate(360deg); opacity: 0; }
     }
 
-    /* Tablet & Mobile Responsive Layout (Keeps Crib & Waiting Visitors Clearly Visible) */
+    /* ==================== TABLET & MOBILE GROUNDED LAYOUT ==================== */
     @media (max-width: 920px) {
-      .bg-pines {
-        opacity: 0.55;
+      .ground-stage {
+        padding: 1.8rem 0 0.85rem;
       }
+
+      /* Snow Landscape Spans Full Ground Stage So Crib & Both Visitor Rows Sit Firmly on Snow */
+      .hills-bg {
+        height: 100%;
+      }
+
+      /* Pine Trees Seated Cleanly on the Mid-Hill Snow Ridge */
+      .bg-pines {
+        bottom: auto;
+        top: 22%;
+        padding: 0 1.5vw;
+        opacity: 0.85;
+      }
+
+      .pine-svg {
+        width: clamp(50px, 11vw, 82px);
+      }
+
+      .pine-svg.small {
+        width: clamp(36px, 8vw, 60px);
+      }
+
       .nativity-arena {
         flex-wrap: wrap;
-        row-gap: 0.4rem;
-        padding-top: 0.5rem;
+        align-items: flex-end;
+        justify-content: center;
+        row-gap: 0;
+        column-gap: 0;
+        padding: 2rem 0.25rem 0.25rem;
       }
+
+      /* Center Crib Planted Directly on the Snowy Crest */
       .crib-container {
         order: 1;
-        width: min(440px, 94vw);
+        width: min(420px, 92vw);
         margin: 0 auto;
+        z-index: 6;
       }
+
+      /* Two-Row Symmetrical Gathering on Foreground Snow So All Persons Match Mary & Joseph's Size */
+      .visitors-left,
+      .visitors-right {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        align-items: end;
+        justify-items: center;
+        column-gap: clamp(4px, 1.5vw, 14px);
+        row-gap: 4px;
+        flex: 0 0 50%;
+        max-width: 50%;
+        min-height: 0;
+        margin-top: -10px;
+        z-index: 8;
+      }
+
       .visitors-left {
         order: 2;
-        flex: 1 1 48%;
-        justify-content: flex-end;
-        min-height: 112px;
-        padding-right: 6px;
+        justify-content: end;
+        padding: 0 clamp(6px, 1.8vw, 14px) 4px 2px;
       }
+
       .visitors-right {
         order: 3;
-        flex: 1 1 48%;
-        justify-content: flex-start;
-        min-height: 112px;
-        padding-left: 6px;
+        justify-content: start;
+        padding: 0 2px 4px clamp(6px, 1.8vw, 14px);
       }
+
+      /* Row 1 (Nearest Crib): All 4 Standing Persons | Row 2 (Foreground): All 4 Animals */
+      .v-shepherd { grid-column: 1; grid-row: 1; --wait-x: -4.5vw; --wait-y: 8px;  --stop-x: 1.5vw;  --stop-y: -4px; }
+      .v-king1    { grid-column: 2; grid-row: 1; --wait-x: -4vw;   --wait-y: 9px;  --stop-x: 1.5vw;  --stop-y: -4px; }
+      .v-ox       { grid-column: 1; grid-row: 2; --wait-x: -4.5vw; --wait-y: 8px;  --stop-x: 1.5vw;  --stop-y: -2px; }
+      .v-sheep    { grid-column: 2; grid-row: 2; --wait-x: -3.5vw; --wait-y: 8px;  --stop-x: 2vw;    --stop-y: -2px; }
+
+      .v-king2    { grid-column: 1; grid-row: 1; --wait-x: 4vw;    --wait-y: 9px;  --stop-x: -1.5vw; --stop-y: -4px; }
+      .v-praying  { grid-column: 2; grid-row: 1; --wait-x: 4.5vw;  --wait-y: 8px;  --stop-x: -1.5vw; --stop-y: -4px; }
+      .v-donkey   { grid-column: 1; grid-row: 2; --wait-x: 3.5vw;  --wait-y: 8px;  --stop-x: -2vw;   --stop-y: -2px; }
+      .v-camel    { grid-column: 2; grid-row: 2; --wait-x: 4.5vw;  --wait-y: 8px;  --stop-x: -1.5vw; --stop-y: -2px; }
+
+      /* Angels Hover Gracefully Beside the Upper Crib Roof at Matching Person Scale */
       .visitor.angel {
-        bottom: 76px;
+        top: 0;
+        z-index: 9;
       }
-      .fig-human { width: clamp(34px, 8vw, 52px); }
-      .fig-animal { width: clamp(44px, 10vw, 68px); }
-      .fig-small-animal { width: clamp(36px, 8.2vw, 56px); }
-      .fig-angel { width: clamp(40px, 9vw, 60px); }
+
+      .angel-left {
+        left: clamp(2px, 1.5vw, 24px);
+        --wait-x: -2vw;
+        --wait-y: -6px;
+        --stop-x: 2.5vw;
+        --stop-y: 6px;
+      }
+
+      .angel-right {
+        right: clamp(2px, 1.5vw, 24px);
+        --wait-x: 2vw;
+        --wait-y: -6px;
+        --stop-x: -2.5vw;
+        --stop-y: 6px;
+      }
+
+      /* Equal Person Scale Matched 1:1 to Mary & Joseph Inside the Crib (Head & Height Matched) */
+      .fig-human        { width: min(86px, 18.7vw); }
+      .fig-angel        { width: min(100px, 22vw); }
+      .fig-animal       { width: min(104px, 22.5vw); }
+      .fig-small-animal { width: min(82px, 18vw); }
     }
 
     @media (max-width: 520px) {
       .wish-wrapper {
-        margin-top: 3.8rem;
-        padding: 1.25rem 0.9rem;
+        margin-top: 4.2rem;
+        margin-bottom: 0.75rem;
+        padding: 1.2rem 0.9rem;
       }
+
       .moon {
         width: 44px;
         height: 44px;
+        top: 4.5%;
+        left: 5%;
       }
-      .santa-track {
+
+      .bethlehem-star {
         top: 5%;
-        width: 240px;
+        right: 8%;
       }
-      .visitors-left, .visitors-right {
-        min-height: 92px;
-        gap: 2px;
+
+      .santa-track {
+        top: 4%;
+        width: 235px;
       }
-      .visitor.angel {
-        bottom: 62px;
+
+      .ground-stage {
+        padding-top: 1.2rem;
       }
-      .fig-human { width: 30px; }
-      .fig-animal { width: 38px; }
-      .fig-small-animal { width: 32px; }
-      .fig-angel { width: 36px; }
+
+      .bg-pines {
+        top: 18%;
+      }
+
+      .nativity-arena {
+        padding-top: 1.65rem;
+      }
+
+      .stage-caption {
+        margin-top: 0.45rem;
+        font-size: 0.74rem;
+        padding: 0.36rem 0.8rem;
+      }
     }
   </style>
 </head>
@@ -936,13 +1067,13 @@
   <div class="santa-track" aria-hidden="true">
     <div class="santa-trail"></div>
     <div class="santa-bob">
-      <svg viewBox="0 0 460 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 460 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg">
         <!-- Golden Reins -->
-        <path d="M168 94 Q225 86 284 90 Q332 92 374 88" stroke="#f5d076" stroke-width="2.2" fill="none" />
-        <path d="M170 102 Q228 98 286 96 Q335 96 378 94" stroke="#f5d076" stroke-width="1.6" fill="none" opacity="0.82" />
+        <path d="M170 100 Q228 92 284 96 Q332 98 374 94" stroke="#f5d076" stroke-width="2.2" fill="none" />
+        <path d="M172 108 Q230 104 286 102 Q335 102 378 100" stroke="#f5d076" stroke-width="1.6" fill="none" opacity="0.82" />
 
         <!-- Reindeer 1 (Lead / Rudolph) -->
-        <g transform="translate(345, 62)">
+        <g transform="translate(345, 68)">
           <ellipse cx="32" cy="30" rx="19" ry="10.5" fill="#8b5a2b" />
           <circle cx="53" cy="18" r="8.5" fill="#8b5a2b" />
           <circle cx="55" cy="16" r="1.5" fill="#1a1a1a" />
@@ -953,7 +1084,7 @@
         </g>
 
         <!-- Reindeer 2 -->
-        <g transform="translate(256, 66)">
+        <g transform="translate(256, 72)">
           <ellipse cx="32" cy="30" rx="19" ry="10.5" fill="#7c4f26" />
           <circle cx="53" cy="18" r="8.5" fill="#7c4f26" />
           <circle cx="55" cy="16" r="1.5" fill="#1a1a1a" />
@@ -963,37 +1094,36 @@
         </g>
 
         <!-- Gift Sack in Back of Sleigh -->
-        <g transform="translate(36, 56)">
+        <g transform="translate(36, 62)">
           <circle cx="34" cy="38" r="20" fill="#c9933b" stroke="#5e3a16" stroke-width="1.6" />
           <rect x="20" y="20" width="14" height="14" rx="2" fill="#2a9d8f" stroke="#185d55" stroke-width="1.2" transform="rotate(-12 20 20)" />
           <rect x="34" y="16" width="14" height="14" rx="2" fill="#e63946" stroke="#78131b" stroke-width="1.2" transform="rotate(14 34 16)" />
         </g>
 
-        <!-- Cartoon Santa Claus (Matching Uploaded Reference Character) -->
-        <g transform="translate(82, 8)">
+        <!-- Cartoon Santa Claus (Raised Slightly so Belt, Buckle & Gloves Sit Clearly Above Sleigh Rim) -->
+        <g transform="translate(82, 4)">
           <!-- Red Coat Torso & Bent Arms (Hands on Hips) -->
-          <path d="M30,78 C16,84 12,96 22,106 L32,100 L30,118 L82,118 L80,100 L90,106 C100,96 96,84 82,78 Z" fill="url(#santaRed)" stroke="#3d0b0e" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M30,78 C16,84 12,96 22,106 L32,100 L30,122 L82,122 L80,100 L90,106 C100,96 96,84 82,78 Z" fill="url(#santaRed)" stroke="#3d0b0e" stroke-width="2.2" stroke-linejoin="round" />
           <!-- Thick White Fur Sleeve Cuffs -->
           <ellipse cx="26" cy="102" rx="8.5" ry="5.5" transform="rotate(-35 26 102)" fill="url(#santaFur)" stroke="#3d2424" stroke-width="1.8" />
           <ellipse cx="86" cy="102" rx="8.5" ry="5.5" transform="rotate(35 86 102)" fill="url(#santaFur)" stroke="#3d2424" stroke-width="1.8" />
+          <!-- Black Leather Belt & Gold Rectangular Buckle (Visible Above Rim) -->
+          <rect x="30" y="103" width="52" height="10" rx="2" fill="#3a2020" stroke="#1f0e0e" stroke-width="1.5" />
+          <rect x="49" y="101" width="14" height="14" rx="2.5" fill="url(#goldShine)" stroke="#5c3b08" stroke-width="1.8" />
+          <rect x="52.5" y="104.5" width="7" height="7" rx="1" fill="#3a2020" />
           <!-- Dark Gloves Resting on Belt/Hips -->
-          <circle cx="33" cy="106" r="6" fill="#4a2626" stroke="#261111" stroke-width="1.6" />
-          <circle cx="79" cy="106" r="6" fill="#4a2626" stroke="#261111" stroke-width="1.6" />
-          <!-- Black Leather Belt & Gold Rectangular Buckle -->
-          <rect x="30" y="106" width="52" height="10" rx="2" fill="#3a2020" stroke="#1f0e0e" stroke-width="1.5" />
-          <rect x="49" y="104" width="14" height="14" rx="2.5" fill="url(#goldShine)" stroke="#5c3b08" stroke-width="1.8" />
-          <rect x="52.5" y="107.5" width="7" height="7" rx="1" fill="#3a2020" />
+          <circle cx="33" cy="105" r="5.8" fill="#4a2626" stroke="#261111" stroke-width="1.6" />
+          <circle cx="79" cy="105" r="5.8" fill="#4a2626" stroke="#261111" stroke-width="1.6" />
 
-          <!-- Drooping Red Hat Tail on the Left + Fluffy White Pom-Pom -->
+          <!-- Drooping Red Hat Tail on Left + Fluffy White Pom-Pom -->
           <path d="M28,28 C14,32 10,50 14,66 C18,68 23,66 26,56 C28,46 32,38 38,32 Z" fill="url(#santaRed)" stroke="#3d0b0e" stroke-width="2.2" stroke-linejoin="round" />
           <circle cx="14" cy="68" r="8.5" fill="url(#santaFur)" stroke="#3d2424" stroke-width="2" />
 
-          <!-- Fluffy Pointed White Beard (Behind & Below Mustache) -->
+          <!-- Fluffy Pointed White Beard -->
           <path d="M29,56 C24,72 34,90 56,96 C78,90 88,72 83,56 C78,62 34,62 29,56 Z" fill="url(#santaFur)" stroke="#4a3c3c" stroke-width="2" stroke-linejoin="round" />
 
           <!-- Cute Round Cartoon Face -->
           <ellipse cx="56" cy="52" rx="22" ry="20" fill="url(#skinLight)" stroke="#6e3e2c" stroke-width="1.8" />
-          <!-- White Side Hair Tuft -->
           <path d="M33,44 C30,50 30,56 34,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
           <path d="M79,44 C82,50 82,56 78,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
 
@@ -1013,7 +1143,7 @@
           <ellipse cx="38.5" cy="56.5" rx="5.5" ry="3.4" fill="#ff8585" opacity="0.72" />
           <ellipse cx="73.5" cy="56.5" rx="5.5" ry="3.4" fill="#ff8585" opacity="0.72" />
 
-          <!-- Joyful Open Cartoon Mouth ("Ho Ho Ho!") -->
+          <!-- Joyful Open Cartoon Mouth -->
           <ellipse cx="56" cy="67" rx="5" ry="5.5" fill="#4a1114" stroke="#6e3e2c" stroke-width="1.2" />
           <ellipse cx="56" cy="69.5" rx="3.2" ry="2.2" fill="#ff8a8a" />
 
@@ -1029,10 +1159,10 @@
           <path d="M26,46 C26,26 42,18 57,18 C72,18 87,27 86,46 C80,35 68,31 56,31 C44,31 32,35 26,46 Z" fill="url(#santaFur)" stroke="#4a3c3c" stroke-width="2" stroke-linejoin="round" />
         </g>
 
-        <!-- Ornate Red & Gold Sleigh Body (In Front of Santa's Lower Suit) -->
-        <g transform="translate(38, 60)">
-          <path d="M12 46 Q18 76 54 76 L112 76 Q134 76 144 50 L120 46 L110 62 L48 62 L32 38 Z" fill="#a4161a" stroke="#f5d076" stroke-width="2.8" stroke-linejoin="round" />
-          <path d="M6 85 L130 85 Q150 85 150 69" stroke="#f5d076" stroke-width="4.2" fill="none" stroke-linecap="round" />
+        <!-- Ornate Red & Gold Sleigh Body (Curved Lower So Santa's Belt Buckle Shines Above) -->
+        <g transform="translate(38, 70)">
+          <path d="M12 42 Q18 76 54 76 L112 76 Q136 76 146 48 L122 45 L112 62 L48 62 L32 36 Z" fill="#a4161a" stroke="#f5d076" stroke-width="2.8" stroke-linejoin="round" />
+          <path d="M6 85 L132 85 Q152 85 152 68" stroke="#f5d076" stroke-width="4.2" fill="none" stroke-linecap="round" />
           <path d="M38 76 L38 85 M96 76 L96 85" stroke="#f5d076" stroke-width="3.2" />
         </g>
       </svg>
@@ -1055,7 +1185,7 @@
 
       <p class="wish-kicker">Season's Greetings</p>
       <h1 class="wish-title">Merry Christmas</h1>
-      <p class="wish-tagline">To All </p>
+      <p class="wish-tagline">To My Dearest Friends &amp; Family</p>
       <div class="wish-divider" aria-hidden="true"></div>
       <p class="wish-from">Warm Wishes From</p>
       <p class="wish-sender">Kenvin Joseroys J</p>
@@ -1066,12 +1196,14 @@
       </div>
     </section>
 
-    <!-- Bottom Stage: Pine Trees, Waiting Visitors & Interactive Nativity Crib -->
+    <!-- Bottom Stage: Grounded Snowy Landscape, Pine Trees, Waiting Visitors & Interactive Nativity Crib -->
     <div class="ground-stage">
-      <svg class="hills-bg" viewBox="0 0 1440 225" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,98 Q320,28 720,98 T1440,78 L1440,225 L0,225 Z" fill="#0d2a33" />
-        <path d="M0,136 Q420,86 880,140 T1440,116 L1440,225 L0,225 Z" fill="#dce8ec" opacity="0.2" />
-        <path d="M0,162 Q360,122 760,168 T1440,148 L1440,225 L0,225 Z" fill="#e6f2f5" />
+      <!-- Layered Snow Hills Grounding Both Crib & Visitors on Desktop and Mobile -->
+      <svg class="hills-bg" viewBox="0 0 1440 275" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,78 Q360,18 720,76 T1440,56 L1440,275 L0,275 Z" fill="#0d2a33" />
+        <path d="M0,116 Q420,66 860,120 T1440,98 L1440,275 L0,275 Z" fill="#cde1e8" opacity="0.28" />
+        <path d="M0,144 Q360,104 720,136 T1440,124 L1440,275 L0,275 Z" fill="#e7f3f6" />
+        <path d="M0,178 Q460,152 940,180 T1440,164 L1440,275 L0,275 Z" fill="#f3f9fb" opacity="0.72" />
       </svg>
 
       <!-- Background Pine Trees -->
@@ -1120,37 +1252,59 @@
         </div>
       </div>
 
-      <!-- Nativity Arena: Left Visitors + Center Crib + Right Visitors -->
+      <!-- Nativity Arena: Floating Angels + Left Visitors + Center Crib + Right Visitors -->
       <div class="nativity-arena" id="nativity-arena">
+
+        <!-- Floating Angel (Left) -->
+        <div class="visitor angel angel-left" aria-label="Angel on the left">
+          <svg class="visitor-body fig-angel" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52,58 C24,36 8,44 12,56 C16,64 26,64 16,72 C24,78 36,74 30,84 C40,86 50,76 54,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
+            <path d="M68,58 C96,36 112,44 108,56 C104,64 94,64 104,72 C96,78 84,74 90,84 C80,86 70,76 66,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
+            <path d="M44,54 C42,84 34,108 32,124 L88,124 C86,108 78,84 76,54 Z" fill="url(#robeIvory)" />
+            <path d="M60,70 L60,114 M52,92 L68,92 M54,84 L66,100 M66,84 L54,100" stroke="#e5b84b" stroke-width="1.3" opacity="0.7" />
+            <path d="M44,56 C38,68 42,80 56,82 C58,82 59,76 56,74 C49,72 48,64 50,58 Z" fill="url(#robeIvory)" />
+            <path d="M76,56 C82,68 78,80 64,82 C62,82 61,76 64,74 C71,72 72,64 70,58 Z" fill="url(#robeIvory)" />
+            <circle cx="60" cy="79" r="5" fill="url(#skinLight)" />
+            <path d="M38,44 C36,20 50,14 60,14 C70,14 84,20 82,44 C76,40 44,40 38,44 Z" fill="#d9a648" />
+            <circle cx="60" cy="36" r="15" fill="url(#skinLight)" />
+            <path d="M44,24 Q60,14 76,24" stroke="url(#goldShine)" stroke-width="4" fill="none" stroke-linecap="round" />
+            <circle cx="60" cy="18" r="3" fill="#ffe89e" />
+            <circle cx="55" cy="36" r="2.2" fill="#2c1d13" />
+            <circle cx="65" cy="36" r="2.2" fill="#2c1d13" />
+            <circle cx="55.7" cy="35.3" r="0.8" fill="#ffffff" />
+            <circle cx="65.7" cy="35.3" r="0.8" fill="#ffffff" />
+            <ellipse cx="51" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
+            <ellipse cx="69" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
+            <path d="M57,43 Q60,46 63,43" stroke="#b85c54" stroke-width="1.4" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Floating Angel (Right) -->
+        <div class="visitor angel angel-right" aria-label="Angel on the right">
+          <svg class="visitor-body fig-angel" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52,58 C24,36 8,44 12,56 C16,64 26,64 16,72 C24,78 36,74 30,84 C40,86 50,76 54,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
+            <path d="M68,58 C96,36 112,44 108,56 C104,64 94,64 104,72 C96,78 84,74 90,84 C80,86 70,76 66,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
+            <path d="M44,54 C42,84 34,108 32,124 L88,124 C86,108 78,84 76,54 Z" fill="url(#robeIvory)" />
+            <path d="M44,56 C38,68 42,80 56,82 C58,82 59,76 56,74 C49,72 48,64 50,58 Z" fill="url(#robeIvory)" />
+            <path d="M76,56 C82,68 78,80 64,82 C62,82 61,76 64,74 C71,72 72,64 70,58 Z" fill="url(#robeIvory)" />
+            <circle cx="60" cy="79" r="5" fill="url(#skinLight)" />
+            <path d="M38,44 C36,20 50,14 60,14 C70,14 84,20 82,44 C76,40 44,40 38,44 Z" fill="#8f5d38" />
+            <circle cx="60" cy="36" r="15" fill="url(#skinLight)" />
+            <ellipse cx="60" cy="14" rx="14" ry="3.5" fill="none" stroke="url(#goldShine)" stroke-width="2.5" />
+            <circle cx="55" cy="36" r="2.2" fill="#2c1d13" />
+            <circle cx="65" cy="36" r="2.2" fill="#2c1d13" />
+            <circle cx="55.7" cy="35.3" r="0.8" fill="#ffffff" />
+            <circle cx="65.7" cy="35.3" r="0.8" fill="#ffffff" />
+            <ellipse cx="51" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
+            <ellipse cx="69" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
+            <path d="M57,43 Q60,46 63,43" stroke="#b85c54" stroke-width="1.4" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
 
         <!-- ==================== LEFT VISITORS (Waiting -> Walk Right to Crib) ==================== -->
         <div class="visitors-side visitors-left" aria-label="Visitors waiting on the left">
-          <!-- Floating Angel (Left) -->
-          <div class="visitor angel angel-left" style="--wait-x: -9vw; --wait-y: -24px; --stop-x: 10px; --stop-y: 8px; --walk-dur: 3.1s; --walk-delay: 0.15s; --glide-deg: 8deg;">
-            <svg class="visitor-body fig-angel" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
-              <path d="M52,58 C24,36 8,44 12,56 C16,64 26,64 16,72 C24,78 36,74 30,84 C40,86 50,76 54,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
-              <path d="M68,58 C96,36 112,44 108,56 C104,64 94,64 104,72 C96,78 84,74 90,84 C80,86 70,76 66,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
-              <path d="M44,54 C42,84 34,108 32,124 L88,124 C86,108 78,84 76,54 Z" fill="url(#robeIvory)" />
-              <path d="M60,70 L60,114 M52,92 L68,92 M54,84 L66,100 M66,84 L54,100" stroke="#e5b84b" stroke-width="1.3" opacity="0.7" />
-              <path d="M44,56 C38,68 42,80 56,82 C58,82 59,76 56,74 C49,72 48,64 50,58 Z" fill="url(#robeIvory)" />
-              <path d="M76,56 C82,68 78,80 64,82 C62,82 61,76 64,74 C71,72 72,64 70,58 Z" fill="url(#robeIvory)" />
-              <circle cx="60" cy="79" r="5" fill="url(#skinLight)" />
-              <path d="M38,44 C36,20 50,14 60,14 C70,14 84,20 82,44 C76,40 44,40 38,44 Z" fill="#d9a648" />
-              <circle cx="60" cy="36" r="15" fill="url(#skinLight)" />
-              <path d="M44,24 Q60,14 76,24" stroke="url(#goldShine)" stroke-width="4" fill="none" stroke-linecap="round" />
-              <circle cx="60" cy="18" r="3" fill="#ffe89e" />
-              <circle cx="55" cy="36" r="2.2" fill="#2c1d13" />
-              <circle cx="65" cy="36" r="2.2" fill="#2c1d13" />
-              <circle cx="55.7" cy="35.3" r="0.8" fill="#ffffff" />
-              <circle cx="65.7" cy="35.3" r="0.8" fill="#ffffff" />
-              <ellipse cx="51" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
-              <ellipse cx="69" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
-              <path d="M57,43 Q60,46 63,43" stroke="#b85c54" stroke-width="1.4" fill="none" stroke-linecap="round" />
-            </svg>
-          </div>
-
           <!-- Ox Figurine -->
-          <div class="visitor" style="--wait-x: -10vw; --stop-x: 4px; --walk-dur: 3.4s; --walk-delay: 0.45s; --bow-deg: 2deg;">
+          <div class="visitor v-ox">
             <svg class="visitor-body fig-animal" viewBox="0 0 130 96" xmlns="http://www.w3.org/2000/svg">
               <path d="M22,36 C8,40 8,60 15,72" stroke="#7d583a" stroke-width="4" fill="none" stroke-linecap="round" />
               <ellipse cx="16" cy="75" rx="4" ry="5.5" fill="#4f3520" />
@@ -1175,7 +1329,7 @@
           </div>
 
           <!-- Shepherd with Crook -->
-          <div class="visitor" style="--wait-x: -9vw; --stop-x: 4px; --walk-dur: 2.9s; --walk-delay: 0.25s; --bow-deg: 3deg;">
+          <div class="visitor v-shepherd">
             <svg class="visitor-body fig-human" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
               <path d="M18,136 L18,36 C18,16 4,16 4,32" stroke="#9e6d42" stroke-width="4.5" fill="none" stroke-linecap="round" />
               <path d="M30,54 C28,88 26,118 28,136 L78,136 C80,118 78,88 76,54 Z" fill="url(#robeSage)" />
@@ -1197,7 +1351,7 @@
           </div>
 
           <!-- Wise Man 1 (King with Crown & Gift) -->
-          <div class="visitor" style="--wait-x: -8vw; --stop-x: 6px; --walk-dur: 2.5s; --walk-delay: 0.08s; --bow-deg: 4deg;">
+          <div class="visitor v-king1">
             <svg class="visitor-body fig-human" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
               <path d="M26,54 C24,88 22,118 24,136 L76,136 C78,118 76,88 74,54 Z" fill="url(#robeRoyalRed)" />
               <rect x="45" y="54" width="10" height="82" fill="url(#goldShine)" opacity="0.85" />
@@ -1223,7 +1377,7 @@
           </div>
 
           <!-- Fluffy Sheep -->
-          <div class="visitor" style="--wait-x: -6.5vw; --stop-x: 8px; --walk-dur: 2.2s; --walk-delay: 0.02s; --bow-deg: 3deg;">
+          <div class="visitor v-sheep">
             <svg class="visitor-body fig-small-animal" viewBox="0 0 110 86" xmlns="http://www.w3.org/2000/svg">
               <rect x="26" y="56" width="8" height="24" rx="3.5" fill="#9ea4ad" />
               <rect x="38" y="58" width="8" height="22" rx="3.5" fill="#b8bec7" />
@@ -1380,30 +1534,8 @@
 
         <!-- ==================== RIGHT VISITORS (Waiting -> Walk Left to Crib) ==================== -->
         <div class="visitors-side visitors-right" aria-label="Visitors waiting on the right">
-          <!-- Floating Angel (Right) -->
-          <div class="visitor angel angel-right" style="--wait-x: 9vw; --wait-y: -24px; --stop-x: -10px; --stop-y: 8px; --walk-dur: 3.1s; --walk-delay: 0.18s; --glide-deg: -8deg;">
-            <svg class="visitor-body fig-angel" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
-              <path d="M52,58 C24,36 8,44 12,56 C16,64 26,64 16,72 C24,78 36,74 30,84 C40,86 50,76 54,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
-              <path d="M68,58 C96,36 112,44 108,56 C104,64 94,64 104,72 C96,78 84,74 90,84 C80,86 70,76 66,68 Z" fill="url(#robeIvory)" stroke="#c7d5e2" stroke-width="1" />
-              <path d="M44,54 C42,84 34,108 32,124 L88,124 C86,108 78,84 76,54 Z" fill="url(#robeIvory)" />
-              <path d="M44,56 C38,68 42,80 56,82 C58,82 59,76 56,74 C49,72 48,64 50,58 Z" fill="url(#robeIvory)" />
-              <path d="M76,56 C82,68 78,80 64,82 C62,82 61,76 64,74 C71,72 72,64 70,58 Z" fill="url(#robeIvory)" />
-              <circle cx="60" cy="79" r="5" fill="url(#skinLight)" />
-              <path d="M38,44 C36,20 50,14 60,14 C70,14 84,20 82,44 C76,40 44,40 38,44 Z" fill="#8f5d38" />
-              <circle cx="60" cy="36" r="15" fill="url(#skinLight)" />
-              <ellipse cx="60" cy="14" rx="14" ry="3.5" fill="none" stroke="url(#goldShine)" stroke-width="2.5" />
-              <circle cx="55" cy="36" r="2.2" fill="#2c1d13" />
-              <circle cx="65" cy="36" r="2.2" fill="#2c1d13" />
-              <circle cx="55.7" cy="35.3" r="0.8" fill="#ffffff" />
-              <circle cx="65.7" cy="35.3" r="0.8" fill="#ffffff" />
-              <ellipse cx="51" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
-              <ellipse cx="69" cy="40" rx="2.8" ry="1.6" fill="#f29191" opacity="0.55" />
-              <path d="M57,43 Q60,46 63,43" stroke="#b85c54" stroke-width="1.4" fill="none" stroke-linecap="round" />
-            </svg>
-          </div>
-
           <!-- Donkey Facing Left -->
-          <div class="visitor" style="--wait-x: 6.5vw; --stop-x: -8px; --walk-dur: 2.25s; --walk-delay: 0.04s; --bow-deg: -3deg;">
+          <div class="visitor v-donkey">
             <svg class="visitor-body fig-small-animal" viewBox="0 0 116 92" xmlns="http://www.w3.org/2000/svg">
               <path d="M90,44 Q102,48 106,58" stroke="#6d737f" stroke-width="3.5" fill="none" stroke-linecap="round" />
               <rect x="34" y="58" width="8" height="28" rx="3.5" fill="#6b717d" />
@@ -1424,7 +1556,7 @@
           </div>
 
           <!-- Wise Man 2 (Turbaned Magi) -->
-          <div class="visitor" style="--wait-x: 8vw; --stop-x: -6px; --walk-dur: 2.6s; --walk-delay: 0.12s; --bow-deg: -4deg;">
+          <div class="visitor v-king2">
             <svg class="visitor-body fig-human" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
               <path d="M26,54 C24,88 22,118 24,136 L76,136 C78,118 76,88 74,54 Z" fill="url(#robeEmerald)" />
               <path d="M44,54 L56,54 L58,136 L42,136 Z" fill="url(#goldShine)" opacity="0.82" />
@@ -1448,7 +1580,7 @@
           </div>
 
           <!-- Praying Visitor -->
-          <div class="visitor" style="--wait-x: 9vw; --stop-x: -4px; --walk-dur: 3.0s; --walk-delay: 0.28s; --bow-deg: -3deg;">
+          <div class="visitor v-praying">
             <svg class="visitor-body fig-human" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
               <path d="M26,54 C24,88 24,118 26,136 L74,136 C76,118 76,88 74,54 Z" fill="url(#robePlum)" />
               <path d="M40,56 C44,78 44,108 42,136 L58,136 C56,108 56,78 60,56 Z" fill="url(#robeIvory)" opacity="0.22" />
@@ -1469,7 +1601,7 @@
           </div>
 
           <!-- Camel Facing Left -->
-          <div class="visitor" style="--wait-x: 10vw; --stop-x: -4px; --walk-dur: 3.45s; --walk-delay: 0.48s; --bow-deg: -2deg;">
+          <div class="visitor v-camel">
             <svg class="visitor-body fig-animal" viewBox="0 0 136 102" xmlns="http://www.w3.org/2000/svg">
               <rect x="44" y="64" width="9" height="32" rx="4" fill="#9e743c" />
               <rect x="57" y="66" width="9" height="30" rx="4" fill="#b88b4e" />
@@ -1500,7 +1632,14 @@
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
 
-      let snowSpeedFactor = 1;
+      const modes = [
+        { label: 'Snowfall: Normal', factor: 1, count: 120 },
+        { label: 'Snowfall: Heavy', factor: 2.2, count: 220 },
+        { label: 'Snowfall: Gentle', factor: 0.45, count: 60 }
+      ];
+      let modeIndex = 0;
+      let snowSpeedFactor = modes[modeIndex].factor;
+
       const stars = [];
       const flakes = [];
 
@@ -1515,7 +1654,7 @@
             delta: (Math.random() * 0.02 + 0.005) * (Math.random() > 0.5 ? 1 : -1)
           });
         }
-        resetFlakes(120);
+        resetFlakes(modes[modeIndex].count);
       }
 
       function resetFlakes(count) {
@@ -1678,7 +1817,7 @@
         dropGifts(16);
 
         setTimeout(() => {
-          stageCaption.textContent = '🎄 Everyone has arrived to see the Jesus — Merry Christmas! 🎄';
+          stageCaption.textContent = '✨ Everyone has gathered beside the crib to behold Baby Jesus.';
         }, longestTotalMs + 150);
       }
 
@@ -1696,12 +1835,6 @@
 
       // Snowfall Intensity Button
       const snowBtn = document.getElementById('snow-btn');
-      const modes = [
-        { label: 'Snowfall: Normal', factor: 1, count: 120 },
-        { label: 'Snowfall: Heavy', factor: 2.2, count: 220 },
-        { label: 'Snowfall: Gentle', factor: 0.45, count: 60 }
-      ];
-      let modeIndex = 0;
       snowBtn.addEventListener('click', () => {
         modeIndex = (modeIndex + 1) % modes.length;
         snowSpeedFactor = modes[modeIndex].factor;
